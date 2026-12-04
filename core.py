@@ -67,3 +67,19 @@ def add_expense(expenses, amount, category, description="", date=None):
     }
     expenses.append(expense)
     return expense
+
+
+def filter_by_category(expenses, category=None):
+    """Return the expenses, optionally only those in one category.
+
+    If category is None, every expense is returned.
+    """
+    if category is None:
+        return list(expenses)
+
+    category = category.strip().lower()
+    matches = []
+    for expense in expenses:
+        if expense["category"] == category:
+            matches.append(expense)
+    return matches
