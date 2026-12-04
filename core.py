@@ -107,3 +107,20 @@ def filter_by_month(expenses, month):
         if expense["date"].startswith(month):
             matches.append(expense)
     return matches
+
+
+def summarize(expenses):
+    """Return the total spent per category and the grand total.
+
+    Returns a tuple: (dict of category -> total, grand total).
+    """
+    totals = {}
+    for expense in expenses:
+        category = expense["category"]
+        totals[category] = totals.get(category, 0) + expense["amount"]
+
+    for category in totals:
+        totals[category] = round(totals[category], 2)
+
+    grand_total = round(sum(totals.values()), 2)
+    return totals, grand_total
