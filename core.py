@@ -18,3 +18,13 @@ def load_expenses(path):
         return json.loads(text)
     except json.JSONDecodeError:
         raise ValueError(f"{path} is not valid JSON")
+
+
+def save_expenses(path, expenses):
+    """Write the list of expenses to the JSON file at path.
+
+    Overwrites the file if it already exists, creates it if it doesn't.
+    """
+    path = Path(path)
+    text = json.dumps(expenses, indent=2, ensure_ascii=False)
+    path.write_text(text, encoding="utf-8")
