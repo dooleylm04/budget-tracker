@@ -1,5 +1,6 @@
 """Core logic for the budget tracker. No printing and no command-line code."""
 
+import datetime
 import json
 from pathlib import Path
 
@@ -28,3 +29,41 @@ def save_expenses(path, expenses):
     path = Path(path)
     text = json.dumps(expenses, indent=2, ensure_ascii=False)
     path.write_text(text, encoding="utf-8")
+
+
+def add_expense(expenses, amount, category, description="", date=None):
+    """Create a new expense, add it to the expenses list, and return it.
+
+    Raises ValueError if amount is not a number greater than 0,
+    or if category is empty.
+    """
+    try:
+        amount = float(amount)
+    except (TypeError, ValueError):
+        raise ValueError(f"Amount must be a number, not '{amount}'")
+    if not amount > 0:
+        raise ValueError("Amount must be greater than 0")
+    if amount == float("inf"):
+        raise ValueError("Amount must be a finite number")
+
+    category = category.strip().lower()
+    if not category:
+        raise ValueError("Category cannot be empty")
+
+    if date is None:
+        date = datetime.date.today().isoformat()
+
+    if expenses:
+        new_id = max(expense["id"] for expense in expenses) + 1
+    else:
+        new_id = 1
+
+    expense = {
+        "id": new_id,
+        "date": date,
+        "amount": round(amount, 2),
+        "category": category,
+        "description": description,
+    }
+    expenses.append(expense)
+    return expense
