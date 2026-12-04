@@ -83,3 +83,27 @@ def filter_by_category(expenses, category=None):
         if expense["category"] == category:
             matches.append(expense)
     return matches
+
+
+def parse_month(text):
+    """Check that text is a real month in YYYY-MM format and return it.
+
+    Raises ValueError if it is not.
+    """
+    try:
+        parsed = datetime.datetime.strptime(text, "%Y-%m")
+    except ValueError:
+        raise ValueError(f"Month must be in YYYY-MM format, not '{text}'")
+    return parsed.strftime("%Y-%m")
+
+
+def filter_by_month(expenses, month):
+    """Return only the expenses whose date falls in month (YYYY-MM).
+
+    Assumes month has already been checked with parse_month.
+    """
+    matches = []
+    for expense in expenses:
+        if expense["date"].startswith(month):
+            matches.append(expense)
+    return matches
