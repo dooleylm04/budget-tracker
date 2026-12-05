@@ -36,11 +36,12 @@ def add_expense(expenses, amount, category, description="", date=None):
 
     Raises ValueError if amount is not a number greater than 0,
     or if category is empty.
+    Assumes date, if given, has already been checked with parse_date.
     """
     try:
         amount = float(amount)
     except (TypeError, ValueError):
-        raise ValueError(f"Amount must be a number, not '{amount}'")
+        raise ValueError(f"'{amount}' is not a valid amount")
     if not amount > 0:
         raise ValueError("Amount must be greater than 0")
     if amount == float("inf"):
@@ -92,9 +93,21 @@ def parse_month(text):
     """
     try:
         parsed = datetime.datetime.strptime(text, "%Y-%m")
-    except ValueError:
-        raise ValueError(f"Month must be in YYYY-MM format, not '{text}'")
+    except (TypeError, ValueError):
+        raise ValueError(f"'{text}' is not a valid YYYY-MM month")
     return parsed.strftime("%Y-%m")
+
+
+def parse_date(text):
+    """Check that text is a real date in YYYY-MM-DD format and return it.
+
+    Raises ValueError if it is not.
+    """
+    try:
+        parsed = datetime.datetime.strptime(text, "%Y-%m-%d")
+    except (TypeError, ValueError):
+        raise ValueError(f"'{text}' is not a valid YYYY-MM-DD date")
+    return parsed.strftime("%Y-%m-%d")
 
 
 def filter_by_month(expenses, month):
