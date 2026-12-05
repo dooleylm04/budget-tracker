@@ -50,7 +50,7 @@ commit message and committed each change myself after reviewing it.
   with a `TypeError`, and showed the one-word fix. It also pointed out
   missing blank lines and line breaks, and suggested
   `ensure_ascii=False` so non-English letters like `é` are saved as
-  themselves instead of as escape codes like `é`.
+  themselves instead of as escape codes like `\u00e9`.
 - **Rejecting infinity.** After writing `add_expense`, Claude pointed out
   that `"inf"` was still accepted as an amount. I had it add a check, since
   no one can spend an infinite amount of money.
@@ -69,10 +69,6 @@ commit message and committed each change myself after reviewing it.
 
 ## Where AI was wrong or needed correcting
 
-- **Changing the plan without being asked.** When I asked Claude to write
-  `filter_by_month` with validation inside, it suggested dropping
-  `parse_month` from the plan. I told it to follow the plan, and it split
-  the code into a separate `parse_month`.
 - **Missing the `TypeError` fix.** When reviewing `parse_date`, Claude noted
   that passing `None` would raise `TypeError` instead of `ValueError`, but
   called it harmless. When I asked for fixes, it reworded the error

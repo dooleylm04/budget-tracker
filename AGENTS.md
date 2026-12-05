@@ -95,4 +95,5 @@ is rounded to 2 decimals, `category` is lowercase and stripped,
 ## Known limitations
 
 See the "Known limitations" section of `README.md` before working on
-edge cases (non-list JSON files, ID reuse, `filter_by_month` input).
+edge cases (empty JSON file, ID reuse, `filter_by_month` input, long
+category names).
