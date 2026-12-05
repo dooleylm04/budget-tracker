@@ -124,3 +124,15 @@ def summarize(expenses):
 
     grand_total = round(sum(totals.values()), 2)
     return totals, grand_total
+
+
+def delete_expense(expenses, expense_id):
+    """Remove the expense with expense_id from the list and return it.
+
+    Raises ValueError if no expense has that ID.
+    """
+    for expense in expenses:
+        if expense["id"] == expense_id:
+            expenses.remove(expense)
+            return expense
+    raise ValueError(f"No expense with ID {expense_id}")
