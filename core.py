@@ -18,7 +18,7 @@ def load_expenses(path):
     try:
         return json.loads(text)
     except json.JSONDecodeError:
-        raise ValueError(f"{path} is not valid JSON")
+        raise ValueError(f"{path.name} is not valid JSON")
 
 
 def save_expenses(path, expenses):
