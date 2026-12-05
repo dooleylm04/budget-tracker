@@ -34,7 +34,7 @@ For `core.py` I alternated between two approaches:
 | `delete_expense` | Claude | me |
 | `parse_date` | me | Claude |
 
-Claude also wrote the 26 pytest tests, both parts of the command-line
+Claude also wrote the 27 pytest tests, both parts of the command-line
 interface (`cli.py` and `budget.py`), the GitHub Actions workflow, and
 drafts of `README.md` and `AGENTS.md`, which I reviewed. I chose every
 commit message and committed each change myself after reviewing it.
@@ -50,7 +50,7 @@ commit message and committed each change myself after reviewing it.
   with a `TypeError`, and showed the one-word fix. It also pointed out
   missing blank lines and line breaks, and suggested
   `ensure_ascii=False` so non-English letters like `é` are saved as
-  themselves instead of as codes like `é`.
+  themselves instead of as escape codes like `é`.
 - **Rejecting infinity.** After writing `add_expense`, Claude pointed out
   that `"inf"` was still accepted as an amount. I had it add a check, since
   no one can spend an infinite amount of money.

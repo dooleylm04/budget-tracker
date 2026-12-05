@@ -147,10 +147,12 @@ and on every pull request.
 
 ## Known limitations
 
-- **Empty or non-list JSON files.** An empty `expenses.json` is reported as
-  "not valid JSON". A file that is valid JSON but not a list (for example
-  `{}`) is not detected and can cause a Python error. This only happens if
-  the file is edited by hand.
+- **Empty JSON file.** An empty `expenses.json` is reported as "not valid
+  JSON" instead of being treated as having no expenses. This only happens
+  if the file is edited by hand.
+- **Long category names break the columns.** Category names longer than 12
+  characters (for example `entertainment`) push the rest of the line over,
+  so the columns in `list` and `summary` no longer line up.
 - **IDs can be reused.** A new expense gets one more than the highest
   existing ID. If you delete the highest one, its number is given to the
   next expense. IDs are never duplicated, but an old ID can come back.

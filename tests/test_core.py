@@ -42,6 +42,13 @@ def test_load_invalid_json_raises(tmp_path):
         load_expenses(path)
 
 
+def test_load_non_list_json_raises(tmp_path):
+    path = tmp_path / "expenses.json"
+    path.write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError, match="must contain a list"):
+        load_expenses(path)
+
+
 def test_save_then_load_returns_same_list(tmp_path):
     path = tmp_path / "expenses.json"
     expenses = sample_expenses()

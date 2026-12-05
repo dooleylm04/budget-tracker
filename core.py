@@ -9,16 +9,19 @@ def load_expenses(path):
     """Return the list of expenses stored in the JSON file at path.
 
     Returns an empty list if the file does not exist yet.
-    Raises ValueError if the file is not valid JSON.
+    Raises ValueError if the file is not valid JSON or is not a list.
     """
     path = Path(path)
     if not path.exists():
         return []
     text = path.read_text(encoding="utf-8")
     try:
-        return json.loads(text)
+        data = json.loads(text)
     except json.JSONDecodeError:
         raise ValueError(f"{path.name} is not valid JSON")
+    if not isinstance(data, list):
+        raise ValueError("expenses.json must contain a list")
+    return data
 
 
 def save_expenses(path, expenses):
